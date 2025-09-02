@@ -1,0 +1,95 @@
+.customer-card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1),
+                0 2px 4px -1px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardFadeIn 0.6s ease-in-out;
+}
+
+/* Hover lift effect */
+.customer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+}
+
+/* Shared section padding */
+.card-header,
+.card-body,
+.card-footer {
+    padding: 16px 20px;
+}
+
+/* Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+/* Badge with pulse */
+.address-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    animation: badgePulse 2s infinite;
+}
+
+/* Body */
+.card-body {
+    flex-grow: 1;
+}
+
+.customer-info {
+    margin: 4px 0;
+    color: #4a5568;
+}
+
+.primary-address-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary-color);
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* Footer */
+.card-footer {
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 12px;
+}
+
+.card-footer .btn {
+    flex: 1;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Button hover effects */
+.card-footer .btn:hover {
+    transform: scale(1.05);
+}
+
+/* --- Animations --- */
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
